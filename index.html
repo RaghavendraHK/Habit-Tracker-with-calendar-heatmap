@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>HabitMap Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>📅 HabitMap Pro</h1>
+        <p id="monthYear"></p>
+
+        <div class="stats">
+            <div>🔥 Current Streak: <span id="currentStreak">0</span></div>
+            <div>🏆 Best Streak: <span id="bestStreak">0</span></div>
+        </div>
+
+        <div id="calendar" class="calendar"></div>
+
+        <button onclick="resetHabits()">Reset Habits</button>
+    </div>
+
+    <!-- Habit Modal -->
+    <div id="habitModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeHabitModal()">&times;</span>
+            <h2>Log Habits for <span id="selectedDate"></span></h2>
+            
+            <div class="habit-input">
+                <label>What habits did you complete today?</label>
+                <textarea id="habitText" placeholder="e.g., Exercise, Meditation, Read, Drink Water..."></textarea>
+            </div>
+
+            <div class="intensity-selector">
+                <label>Intensity Level:</label>
+                <div class="intensity-buttons">
+                    <button class="intensity-btn" onclick="setIntensity(1)">Light</button>
+                    <button class="intensity-btn" onclick="setIntensity(2)">Medium</button>
+                    <button class="intensity-btn" onclick="setIntensity(3)">Heavy</button>
+                </div>
+            </div>
+
+            <div class="modal-buttons">
+                <button onclick="closeHabitModal()" class="btn-cancel">Never Mind</button>
+                <button onclick="saveHabit()" class="btn-save">Save Habit</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
